@@ -75,6 +75,7 @@ export default function BittergoatFarmsHomepage() {
     { title: "Mostly Peaceful", category: "Arcade" },
     { title: "Mostly Peaceful 2", category: "Arcade" },
     { title: "Golden Farms", category: "Casino" },
+    { title: "Mystery Parlays", category: "Casino" },
     { title: "Mount Prosperity", category: "Casino" },
     { title: "Ore Wars", category: "Casino" },
     { title: "Rocket", category: "Casino" },
@@ -97,6 +98,8 @@ export default function BittergoatFarmsHomepage() {
         return "/mostly-peaceful-2/";
       case "Mostly Peaceful":
         return "/games/mostly-peaceful/index.html";
+      case "Mystery Parlays":
+        return "/mystery-parlays/public/mystery-parlays/";
       case "Mount Prosperity":
         return "/mount-prosperity/mount-prosperity/";
       case "Golden Farms":
