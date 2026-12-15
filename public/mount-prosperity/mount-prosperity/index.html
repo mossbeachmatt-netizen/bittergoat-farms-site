@@ -49,19 +49,33 @@ body.free #picker{opacity:.45;pointer-events:none}body.free #hint{color:#bfe9ff}
 #cheats button:active{transform:translateY(1px)}#cheats .row{display:flex;gap:4px}#cheats .row button{flex:1}
 #cheats small{display:block;color:#e8c9ff;font-size:11px;min-height:14px;margin-top:4px}
 #logo{pointer-events:auto;cursor:pointer}
-#refillBtn{position:fixed;left:50%;bottom:calc(var(--trayH,64px) + 16px);transform:translateX(-50%);display:none;z-index:6;font:20px 'Lilita One',sans-serif;padding:12px 18px;min-height:44px;border-radius:12px;border:3px solid #ffe28a;background:linear-gradient(#ffcf4a,#e07b00);color:#4a2300;box-shadow:0 3px 0 #6b3500;cursor:pointer}
 #bonusUI{position:fixed;left:50%;bottom:calc(var(--trayH,64px) + 16px);transform:translateX(-50%);display:none;text-align:center;z-index:5}
 #bonusUI.show{display:block}#bonusUI p{margin:0 0 8px;font-size:18px}
 #bonusBack{display:none!important}
 #bonusUI button{font:20px 'Lilita One',sans-serif;padding:10px 20px;min-height:44px;border-radius:12px;border:3px solid #dff3ff;background:linear-gradient(#7cc8ff,#2f7fd0);color:#fff;cursor:pointer;box-shadow:0 3px 0 #1c4c80}
 body.bonus #picker{opacity:.4;pointer-events:none}
 #banner{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%) scale(0);font-size:clamp(34px,11vw,72px);white-space:nowrap;pointer-events:none;transition:transform .25s cubic-bezier(.3,1.6,.5,1);text-align:center;line-height:1}
+#rollup{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,rgba(255,190,40,.35),rgba(10,15,30,.72) 70%);cursor:pointer;overflow:hidden;opacity:0;transition:opacity .3s}
+#rollup.on{display:flex}#rollup.vis{opacity:1}
+#rollup .rays{position:absolute;left:50%;top:42%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(rgba(255,230,140,.16) 0 9deg,transparent 9deg 22deg);animation:ruSpin 14s linear infinite}
+@keyframes ruSpin{to{transform:rotate(360deg)}}
+#rollup .box{position:relative;text-align:center;margin-top:-14vh;transform:scale(.3);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}#rollup.vis .box{transform:scale(1)}
+#ruTitle{font-size:clamp(40px,13vw,92px);line-height:1;white-space:nowrap;background:linear-gradient(#fffbd0,#ffd23f 50%,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #6b3500) drop-shadow(0 0 18px rgba(255,200,60,.6));animation:ruPulse .6s ease-in-out infinite alternate}
+#ruTitle.amazing{background:linear-gradient(#fff,#9fe3ff 35%,#ff6ad5 70%,#ffd23f);-webkit-background-clip:text;background-clip:text}
+@keyframes ruPulse{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.08) rotate(2deg)}}
+#ruAmt{margin-top:14px;font:900 clamp(44px,14vw,96px)/1 system-ui,sans-serif;color:#fff;text-shadow:0 4px 0 #6b3500,0 0 22px rgba(255,210,80,.9);font-variant-numeric:tabular-nums}
+#ruAmt.done{animation:ruPop .35s cubic-bezier(.3,1.8,.5,1)}@keyframes ruPop{from{transform:scale(1.35)}to{transform:scale(1)}}
+#ruHint{margin-top:18px;font:700 15px system-ui,sans-serif;color:rgba(255,255,255,.8);letter-spacing:.5px}
+#ruCoins i{position:absolute;top:-60px;width:var(--s);height:var(--s);background:url(tex_coin.webp) center/cover;border-radius:50%;box-shadow:0 2px 4px rgba(0,0,0,.35);animation:ruFall var(--d) linear forwards}
+@keyframes ruFall{to{transform:translate(var(--dx),110vh) rotateY(1080deg) rotate(var(--r))}}
 #banner.show{transform:translate(-50%,-50%) scale(1)}
 #banner small{display:block;font-size:.5em;color:#fff}
 #banner .t{text-shadow:none;background:linear-gradient(#fffbd0,#ffd23f 50%,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #6b3500)}
 #floats{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .fl{position:absolute;font-size:20px;color:var(--gold);transform:translate(-50%,-50%);animation:up 1s ease-out forwards;white-space:nowrap}
 @keyframes up{0%{opacity:0;margin-top:0;scale:.6}15%{opacity:1;scale:1.15}100%{opacity:0;margin-top:-60px;scale:1}}
+#refillBtn{position:fixed;left:50%;bottom:calc(var(--trayH,64px) + 16px);transform:translateX(-50%);display:none;z-index:6;font:20px 'Lilita One',sans-serif;padding:12px 18px;min-height:44px;border-radius:12px;border:3px solid #ffe28a;background:linear-gradient(#ffcf4a,#e07b00);color:#4a2300;box-shadow:0 3px 0 #6b3500;cursor:pointer}
+#windChip{position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 104px);display:flex;align-items:center;gap:6px;padding:4px 9px 4px 7px;border-radius:14px;background:rgba(20,30,45,.55);color:#fff;font:700 13px system-ui,sans-serif;pointer-events:none;z-index:5;transition:opacity .4s}#windChip b{font-weight:800;letter-spacing:.3px}#windArrow{display:inline-block;color:#ffb347;font-size:15px;transition:transform .3s linear}body.bonus #windChip{opacity:0}
 #hint{position:fixed;left:50%;transform:translateX(-50%);font-size:16px;pointer-events:none;transition:opacity .4s;white-space:nowrap}
 #start{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(255,220,120,.35),rgba(20,40,80,.75));z-index:13;cursor:pointer}
 #start div{text-align:center}
@@ -88,8 +102,11 @@ body.bonus #picker{opacity:.4;pointer-events:none}
   <img id="logo" src="logo.webp" alt="Mount Prosperity">
   <div style="display:flex;gap:6px"><button class="ibtn" id="autoBtn" aria-label="Autoplay">A</button><button class="ibtn" id="muteBtn" aria-label="Sound">♪</button></div>
 </div>
+<button id="refillBtn">Out of credits! Tap for 10,000 more</button>
+<div id="windChip"><span id="windArrow">➜</span><b id="windTxt">0 mph</b></div>
 <div id="hint" class="out">Pull back to aim · release to launch</div>
 <div id="banner" class="out"></div>
+<div id="rollup"><div class="rays"></div><div id="ruCoins"></div><div class="box"><div id="ruTitle" class="t">BIG WIN!</div><div id="ruAmt">0</div><div id="ruHint">Tap to skip</div></div></div>
 <div id="floats"></div>
 <div id="picker"></div>
 <div id="tray">
@@ -109,17 +126,16 @@ body.bonus #picker{opacity:.4;pointer-events:none}
   <div class="row"><button data-c="win10">Next 10x</button><button data-c="win50">50x</button><button data-c="win100">100x</button></div>
   <button data-c="credits">+10,000 credits</button>
   <small id="chMsg"></small></div>
-<button id="refillBtn">Out of credits! Tap for 10,000 more</button>
 <div id="bonusUI"><p class="out">Dynamite left: 3</p><button id="bonusBack">Return to the mountain</button></div>
 <div id="panel">
   <h2>Mount Prosperity · Math</h2>
   <table><tbody id="statsBody"></tbody></table>
   <h3>Pay table (same for every animal)</h3>
   <table><thead><tr><td>Win</td><td>× bet</td><td>Chance</td></tr></thead><tbody id="payBody"></tbody></table>
-  <div class="note">The win amount is drawn by the random number generator when the animal leaves the slingshot. The physics then knocks exactly that much off the mountain. Snowbeast Cave: every paid launch has a 3-in-50 chance to crack the cave of the animal you launched (each animal has its own cave progress). The third crack frees the Snowbeast, who gives you one free launch at that animal's bet. Goat Bonus: every paid launch has a 1-in-200 chance to fill a mine cart and start the bonus; its win is drawn from the bonus pay table (3x to 100x your bet, 10x on average) and the three dynamite blasts knock exactly that much loose. Design RTP 90.000% (base game 83.333% + free launches 1.667% + bonus 5.000%).</div>
+  <div class="note">The win amount is drawn by the random number generator when the animal leaves the slingshot: a pay level is picked, then the exact amount is spread up to 35% either side of it and rounded fairly to a whole credit, so wins land on any number while the average stays the same. The physics then knocks that much off the mountain. Wind: the windsock and the wind meter show which way and how hard it is blowing; wind pushes launched animals off course (light animals more, the Snowbeast barely), which changes where they land but never what they win. Snowbeast Cave: every paid launch has a 3-in-50 chance to crack the cave of the animal you launched (each animal has its own cave progress). The third crack frees the Snowbeast, who gives you one free launch at that animal's bet. Goat Bonus: every paid launch has a 1-in-200 chance to fill a mine cart and start the bonus; its win is drawn from the bonus pay table (3x to 100x your bet, 10x on average) and the three dynamite blasts knock exactly that much loose. Design RTP 90.000% (base game 83.333% + free launches 1.667% + bonus 5.000%).</div>
   <div class="row"><button id="refill">Reset credits to 10,000</button><button id="closeP">Close</button></div>
 </div>
-<div id="start"><div><img src="logo.webp" alt="Mount Prosperity"><p class="out">Tap to play</p><em class="out" id="loadTxt">Loading…</em></div></div>
+<div id="start"><div><img src="logo.webp" alt="Mount Prosperity"><p class="out">Tap to play</p><em class="out" id="loadTxt">Loading physics…</em></div></div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -140,6 +156,12 @@ const rngBuf = new Uint32Array(1);
 function rngBelow(n) { // unbiased integer in [0,n) from the browser's crypto RNG
   const lim = Math.floor(4294967296 / n) * n;
   for (;;) { crypto.getRandomValues(rngBuf); if (rngBuf[0] < lim) return rngBuf[0] % n; }
+}
+// win amounts are spread +-35% around each pay level (in 1/1000ths of a bet), then rounded to whole credits without bias:
+// the average of every level is unchanged, so RTP stays exactly the same, but wins land on any number (425, 335, 170...)
+function jitterWin(units, bet) {
+  if (!units) return 0; const c = units * 40, sp = Math.floor(c * 35 / 100), m = c - sp + rngBelow(2 * sp + 1);
+  const num = bet * m, q = Math.floor(num / 1000), r = num % 1000; return q + (rngBelow(1000) < r ? 1 : 0);
 }
 function drawUnits() { const r = rngBelow(PAY_TOTAL); let k = 0; while (r >= CUM[k]) k++; return PAY[k][0]; }
 const DEV = location.hash === '#dev'; let cheatsOn = DEV; let forceUnits = null; // dev-only test hook; remove for production
@@ -228,6 +250,13 @@ function heightRaw(x, z) {
   // broad smooth slopes where the terraces melt away
   const ramp = ss(0.1, 0.42, fbm(x * 0.33 - 4.4, z * 0.33 + 2.2));
   y += (b - y) * ramp * 0.85;
+  // back-right face (seen on the right during the goat bonus): crisp, meandering ridges so prizes have ledges to sit on
+  let dp = Math.abs(p + 2.3); if (dp > Math.PI) dp = 2 * Math.PI - dp;
+  const wBR = ss(1.15, 0.45, dp) * ss(0.5, 1.6, b);
+  if (wBR > 0) { const st = STEP * 0.72, tz = (b + 0.35 * fbm(x * 0.5 + 2.2, z * 0.5 - 7.1) * st * 3) / st + 0.6 * fbm(x * 0.4 - 3.3, z * 0.4 + 1.9);
+    const f2 = Math.floor(tz), r2 = tz - f2, lip = 0.55 + 0.2 * fbm(x * 0.9 + 5, z * 0.9);
+    const yT = st * (f2 + ss(lip, 1, r2)) - 0.25 * st * fbm(x * 0.6, z * 0.6) + 0.08 * st * Math.min(1, r2 / lip);
+    y += (yT - y) * wBR * 0.9; }
   for (const [bx, bz, bh, br] of BUMPS) { const d2 = (x - bx) ** 2 + (z - bz) ** 2; if (d2 < br * br * 9) y += bh * Math.exp(-d2 / (br * br)); }
   // flat, slightly sloped summit (tilted toward the camera) with a cliff rim
   const mesa = 8.05 - 0.24 * z + 0.08 * x + 0.12 * fbm(x * 1.3, z * 1.3);
@@ -366,10 +395,6 @@ function heightMesh(w, d, sx, sz, cx, cz, hf, colorF, mat) {
   // foreground island under the slingshot, grass-textured
   const gt = new THREE.TextureLoader().load('tex_grass.webp'); gt.wrapS = gt.wrapT = THREE.RepeatWrapping; gt.colorSpace = THREE.SRGBColorSpace;
   heightMesh(24, 18, 48, 36, 0, 20.5, islandH, (x, y, z, c) => c.setScalar(0.85 + 0.15 * fbm(x * 0.5, z * 0.5)), new THREE.MeshLambertMaterial({ map: gt, vertexColors: true }));
-  const rockM = lowMat(0x9a9488);
-  [[-2.6, 18.6, .5], [2.8, 18.4, .45], [-4.6, 17.5, .8], [4.8, 17.8, .7], [-1.7, 17.2, .28], [2.0, 17.0, .3], [-7.5, 15, .8], [7.6, 15.2, .7]]
-    .forEach(([x, z, s]) => { const r = new THREE.Mesh(ICO, rockM); r.scale.set(s * 1.3, s, s * 1.1); r.position.set(x, Math.max(-0.2, islandH(x, z)) + s * 0.3, z); r.rotation.y = x; r.castShadow = true; scene.add(r); });
-  const pm = lowMat(0xeaf3ff); [[-1.6, 19.8], [1.9, 19.5], [-3.4, 18.6]].forEach(([x, z]) => { const p = new THREE.Mesh(ICO, pm); p.scale.set(.7, .12, .5); p.position.set(x, islandH(x, z) + 0.02, z); scene.add(p); });
   // island trees (full detail, they are close to the camera)
   [[-6.0, 19.5, 3.3], [6.2, 19.8, 3.8], [-7.4, 21.8, 2.7], [7.6, 22.2, 3.1], [-4.6, 22.6, 2.5], [4.8, 23.0, 2.9]]
     .forEach(([x, z, h]) => TREE_SPOTS.push([x, islandH(x, z), z, h, snowFor(h), true]));
@@ -426,14 +451,51 @@ const carts = [];
     carts.push({ g, pile, parts: g.children.filter(q => q !== pile), train: t, k, count: 0, sv: 0 });
   }
 }
+// ---- wind: a windsock on a pole right of the slingshot; the wind drifts each launched animal (cosmetic only: wins are drawn before launch) ----
+const wind = { ang: Math.random() * 6.283, v: 3 + Math.random() * 6, tAng: 0, tV: 0, next: 0, vec: new THREE.Vector3() };
+const sock = (() => {
+  const g = new THREE.Group(), x = 2.3, z = 15.8, y0 = Math.max(-0.2, islandH(x, z)) - 0.05; g.position.set(x, y0, z); scene.add(g);
+  const metal = new THREE.MeshStandardMaterial({ color: 0x9aa3ad, metalness: 0.6, roughness: 0.4 });
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 2.7, 8), metal); pole.position.y = 1.35; pole.castShadow = true; g.add(pole);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), metal); cap.position.y = 2.72; g.add(cap);
+  const piv = new THREE.Group(); piv.position.y = 2.6; g.add(piv);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.018, 6, 16), metal); ring.rotation.y = Math.PI / 2; ring.position.x = 0.05; piv.add(ring);
+  const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.1, 6), metal); arm.rotation.z = Math.PI / 2; arm.position.x = 0.0; piv.add(arm);
+  const cols = [0xff5a1f, 0xffffff, 0xff5a1f, 0xffffff, 0xff5a1f], segs = []; let parent = piv, r0 = 0.17;
+  cols.forEach((c, i) => { const r1 = r0 * 0.86, L = 0.22, sg = new THREE.Group(); sg.position.x = i === 0 ? 0.05 : 0.22; parent.add(sg);
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, L, 14, 1, true), new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, side: THREE.DoubleSide }));
+    m.rotation.z = -Math.PI / 2; m.position.x = L / 2; m.castShadow = true; sg.add(m); segs.push(sg); parent = sg; r0 = r1; });
+  return { g, piv, segs };
+})();
+function updateWind(dt) {
+  if (clock >= wind.next) { wind.next = clock + 5 + Math.random() * 8; wind.tAng = wind.ang + (Math.random() - 0.5) * (Math.random() < 0.25 ? 3.4 : 1.4); wind.tV = Math.random() < 0.15 ? Math.random() * 2 : 1 + Math.random() * 13; }
+  wind.ang += (wind.tAng - wind.ang) * Math.min(1, dt * 0.6); wind.v += (wind.tV - wind.v) * Math.min(1, dt * 0.5);
+  const gust = wind.v * (1 + 0.12 * Math.sin(clock * 2.7) + 0.08 * Math.sin(clock * 6.1)); wind.vec.set(Math.sin(wind.ang), 0, Math.cos(wind.ang)).multiplyScalar(gust); // mph, blowing toward vec
+  // sock points downwind; limp in calm air, straight out in a strong breeze, flutters in between
+  sock.piv.rotation.y = Math.atan2(-wind.vec.z, wind.vec.x) + 0.05 * Math.sin(clock * 3.3); const k = Math.min(1, gust / 12);
+  sock.segs.forEach((sg, i) => { sg.rotation.z = -(1 - k) * (i ? 0.32 : 0.55) + (0.05 + 0.1 * (1 - k)) * Math.sin(clock * (7 + i) - i * 0.9) * (0.4 + k); sg.rotation.y = 0.06 * k * Math.sin(clock * 9 - i * 1.3); });
+  const mph = Math.round(gust); $('windTxt').textContent = mph + ' mph'; $('windArrow').style.transform = `rotate(${Math.atan2(wind.vec.z, wind.vec.x) * 57.2958}deg)`; $('windArrow').style.opacity = mph ? 1 : 0.3;
+}
+const WIND_K = { squirrel: 1.3, bunny: 1.15, mole: 1.0, bear: 0.8, roo: 0.9, panda: 0.7, snowbeast: 0.3 }; // light animals blow around more
+function flyAt(f, t, out) { out.lerpVectors(f.from, f.end, t); out.y += 4 * f.apex * t * (1 - t); if (f.drift) out.addScaledVector(f.drift, t * t - t); return out; } // drift builds up late, so the path bends
 let trainS = 0, trainSpeed = 1;
 function updateCarts(dt) {
   trainS += dt * 1.05 * trainSpeed;
   for (const c of carts) {
     c.sv = trainS + c.train * TRACK.len / 2 - c.k * 1.32;
     const { pt, dir } = trackAt(c.sv); c.g.position.set(pt.x, railY + 0.02, pt.z); c.g.rotation.y = Math.atan2(dir.x, dir.z); c.yaw = c.g.rotation.y;
-    const fill = Math.min(1, c.count / 30), h = 0.06 + 0.26 * fill;
-    c.pile.visible = c.count > 0; c.pile.scale.set(0.32, h, 0.42); c.pile.position.y = (c.pileY || 0.25) + h * 0.5;
+    const fill = Math.min(1, c.count / 12), h = 0.06 + 0.26 * fill;
+    if (!c.heap) { // a heap of real coins inside the cart, revealed as it fills
+      c.heap = []; let sd = c.train * 7 + c.k * 3 + 1; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+      for (let n = 0; n < 22; n++) { const layer = n < 9 ? 0 : n < 16 ? 1 : n < 20 ? 2 : 3, sp = 1 - layer * 0.22;
+        const cm = new THREE.Mesh(TYPES.coin.geo, TYPES.coin.mat); cm.position.set((rnd() - .5) * 0.44 * sp, 0.03 + layer * 0.075, (rnd() - .5) * 0.7 * sp);
+        cm.rotation.set((rnd() - .5) * 0.9, rnd() * 6.3, (rnd() - .5) * 0.9); cm.scale.setScalar(1.15); cm.visible = false; c.g.add(cm); c.heap.push(cm); } }
+    // the gold level rises from the cart floor to a mound above the rim; coins ride on top of it, the last ones crowning the heap
+    const base = c.pileY || 0.25, rim = c.rimY || 0.72, wx = Math.min(0.36, (c.halfW || 0.4) * 0.8), lvl = base + fill * (rim + 0.06 - base);
+    const shown = Math.ceil(fill * c.heap.length); c.heap.forEach((cm, n) => { cm.visible = n < shown; const L = n < 9 ? 0 : n < 16 ? 1 : n < 20 ? 2 : 3;
+      if (cm.userData.x === undefined) { cm.userData.x = cm.position.x / 0.22; cm.userData.z = cm.position.z / 0.35; }
+      cm.position.x = cm.userData.x * wx; cm.position.z = cm.userData.z * 0.48; cm.position.y = lvl + L * 0.07 * fill; });
+    c.pile.visible = c.count > 0; c.pile.scale.set(wx * 1.05, Math.max(0.04, lvl - base) * 0.6 + 0.05 * fill, 0.52); c.pile.position.y = base + (lvl - base) * 0.5 + 0.02;
   }
 }
 // is a world point inside a cart's open hopper?
@@ -442,7 +504,7 @@ function cartAt(x, y, z) {
   for (const c of carts) {
     const dx = x - c.g.position.x, dz = z - c.g.position.z, cs = Math.cos(c.yaw), sn = Math.sin(c.yaw);
     const lx = dx * cs - dz * sn, lz = dx * sn + dz * cs;
-    if (Math.abs(lx) < 0.5 && Math.abs(lz) < 0.6) return c;
+    if (Math.abs(lx) < 0.62 && Math.abs(lz) < 0.75) return c;
   }
   return null;
 }
@@ -563,7 +625,7 @@ ANIMALS.forEach(a => { a.tpl = BUILD[a.id](); });
 const MODELS = { bunny: { file: 'hoppy.json', height: 1.35 }, bear: { file: 'bear.json', height: 1.5 }, squirrel: { file: 'chip.json', height: 1.15, hips: 'xz' }, mole: { file: 'mole.json', height: 1.35 }, panda: { file: 'panda3.json', height: 1.6 },
   // kangaroo: clean rig + Meshy 'Hop with Arms Raised' clip; only legs and hip bounce are kept (the retargeted upper body folds over)
   roo: { file: 'roo.json', height: 1.5, clipFile: 'roohop.json', keep: /(UpLeg|Leg|Foot|Toe)\.|Hips\.position/ } };
-let loadDone = 0; const LOAD_N = 17;
+let loadDone = 0; const LOAD_N = 18;
 async function loadGLBJson(file) { // models ship as base64-wrapped GLB inside .json (the artifact host doesn't serve .glb)
   const j = await (await fetch(file)).json(), bin = Uint8Array.from(atob(j.glb), ch => ch.charCodeAt(0));
   const gltf = await new GLTFLoader().parseAsync(bin.buffer, ''); gltf.scene.userData.clips = gltf.animations;
@@ -623,7 +685,7 @@ async function loadCarts() {
   m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.material.metalness = 0.15; o.material.roughness = 0.6; } });
   const box = new THREE.Box3().setFromObject(m), k = 1.18 / (box.max.x - box.min.x), c = box.getCenter(new THREE.Vector3());
   const tpl = new THREE.Group(); m.scale.setScalar(k); m.position.set(-c.x * k, -box.min.y * k + 0.02, -c.z * k); tpl.add(m); tpl.rotation.y = Math.PI / 2;
-  for (const cart of carts) { cart.parts.forEach(p => cart.g.remove(p)); cart.g.add(tpl.clone()); cart.pileY = 0.3; }
+  for (const cart of carts) { cart.parts.forEach(p => cart.g.remove(p)); cart.g.add(tpl.clone()); cart.pileY = 0.3; cart.rimY = (box.max.y - box.min.y) * k + 0.02; cart.halfW = (box.max.z - box.min.z) * k * 0.5; }
 }
 // Meshy treasure chest: swap the box geometry for the model, sized to the old chest's footprint (centered, like the box)
 async function loadChest() {
@@ -684,7 +746,7 @@ async function loadModels() {
     } catch (e) { console.warn('model failed, keeping stand-in:', id, e); }
   }));
 }
-function makeAnimal(a) { const g = new THREE.Group(), inner = SkeletonUtils.clone(a.tpl); inner.position.y = -0.55; g.add(inner); g.scale.setScalar(a.s * 0.9); g.userData.a = a; g.userData.clip = a.tpl.userData.clip; return g; }
+function makeAnimal(a) { const g = new THREE.Group(), inner = SkeletonUtils.clone(a.tpl); inner.position.y = -0.55; g.add(inner); g.scale.setScalar(a.s * 0.9); g.userData.a = a; g.userData.clip = a.tpl.userData.clip; if (a.id === 'snowbeast') poseClip(g, 0.02); return g; }
 // portraits for the picker
 function portraits() {
   const W = 160, r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setSize(W, W); r.outputColorSpace = THREE.SRGBColorSpace;
@@ -896,9 +958,36 @@ function updateCartMeter() {
 }
 let cartFullT = 0;
 function banner(html, secs = 2) { const b = $('banner'); b.innerHTML = html; b.classList.add('show'); bannerT = secs; }
+// ---- win celebrations: 2x NICE WIN! (banner) · 3x BIG WIN! · 4x SUPER!!! · 5x+ AMAZING WIN! (3x and up get a coin roll-up; tap to skip) ----
+function winTier(m) { return m >= 5 ? 'AMAZING WIN!' : m >= 4 ? 'SUPER!!!' : m >= 3 ? 'BIG WIN!' : m >= 2 ? 'NICE WIN!' : ''; }
+const rollup = { on: false, t: 0, T: 0, amt: 0, done: false, hold: 0, coinT: 0, tick: 0 };
+function celebrate(W, bet, prefix = '') {
+  const m = W / bet, tier = winTier(m); if (!tier) return false;
+  if (m < 3) { banner(`<span class="t">${prefix}${tier}</span><small>${fmt(W)}</small>`, 2.2); sfx.win(2); return true; }
+  Object.assign(rollup, { on: true, t: 0, amt: W, done: false, hold: 0, coinT: 0, tick: 0, T: m >= 5 ? Math.min(7, 3.2 + 1.3 * Math.log2(m / 5)) : m >= 4 ? 2.8 : 2.2, rate: m >= 5 ? 0.025 : m >= 4 ? 0.045 : 0.07 });
+  $('banner').classList.remove('show'); bannerT = 0;
+  $('ruTitle').textContent = prefix + tier; $('ruTitle').style.fontSize = Math.min(92, innerWidth * 0.92 / ((prefix + tier).length * 0.66)) + 'px'; // fit any phone width $('ruTitle').className = 't' + (m >= 5 ? ' amazing' : ''); $('ruAmt').textContent = '0'; $('ruAmt').className = ''; $('ruHint').textContent = 'Tap to skip';
+  const R = $('rollup'); R.classList.add('on'); requestAnimationFrame(() => R.classList.add('vis')); sfx.win(m >= 5 ? 60 : 12); return true;
+}
+function rollupCoin() { const c = document.createElement('i'), s = 26 + Math.random() * 30; c.style.cssText = `left:${Math.random() * 100}%;--s:${s}px;--d:${1.4 + Math.random() * 1.4}s;--dx:${(Math.random() - .5) * 120}px;--r:${(Math.random() - .5) * 720}deg`;
+  $('ruCoins').appendChild(c); c.addEventListener('animationend', () => c.remove()); }
+function rollupFinish() { rollup.done = true; rollup.hold = 0; $('ruAmt').textContent = fmt(rollup.amt); $('ruAmt').className = 'done'; $('ruHint').textContent = 'Tap to continue';
+  tone(784, 0.25, 'square', 0.08, 0); tone(1047, 0.25, 'square', 0.08, 0.08); tone(1568, 0.5, 'square', 0.07, 0.16); for (let i = 0; i < 18; i++) rollupCoin(); }
+function rollupClose() { const R = $('rollup'); R.classList.remove('vis'); rollup.on = false; setTimeout(() => { if (!rollup.on) { R.classList.remove('on'); $('ruCoins').innerHTML = ''; } }, 320); }
+$('rollup').addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); if (!rollup.on) return; if (!rollup.done) rollupFinish(); else if (rollup.hold > 0.25) rollupClose(); });
+let ruLast = 0;
+function stepRollup() { // runs on real time, so slow devices don't drag the count out
+  const now = performance.now(), dt = Math.min(0.3, (now - (ruLast || now)) / 1000); ruLast = now;
+  if (!rollup.on) return; rollup.t += dt;
+  if (!rollup.done) { const k = Math.min(1, rollup.t / rollup.T), e = 1 - Math.pow(1 - k, 2.2); $('ruAmt').textContent = fmt(Math.floor(rollup.amt * e));
+    if ((rollup.tick += dt) > 0.06) { rollup.tick = 0; tone(900 + 500 * e, 0.04, 'square', 0.035, 0); }
+    if ((rollup.coinT += dt) > rollup.rate) { rollup.coinT = 0; rollupCoin(); }
+    if (k >= 1) rollupFinish(); }
+  else if ((rollup.hold += dt) > 2.2) rollupClose(); // closes on its own if left alone
+}
 function renderPanel() {
   const rtp = stats.bet ? (stats.won / stats.bet * 100).toFixed(2) + '%' : '–';
-  $('statsBody').innerHTML = [['Launches this session', fmt(stats.rounds)], ['Total bet', fmt(stats.bet)], ['Total won', fmt(stats.won)], ['Session RTP', rtp], ['Biggest win', fmt(stats.best)], ['Design RTP', '90.000% (base 83.333% + cave 1.667% + bonus 5.000%)'], ['2B-launch simulation', '89.996%'], ['Free launches won', fmt(stats.free || 0)], ['Bonus games', fmt(stats.bonuses || 0)]].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+  $('statsBody').innerHTML = [['Launches this session', fmt(stats.rounds)], ['Total bet', fmt(stats.bet)], ['Total won', fmt(stats.won)], ['Session RTP', rtp], ['Biggest win', fmt(stats.best)], ['Design RTP', '90.000% (base 83.333% + cave 1.667% + bonus 5.000%)'], ['2B-launch simulation', '89.999%'], ['Free launches won', fmt(stats.free || 0)], ['Bonus games', fmt(stats.bonuses || 0)]].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
   $('payBody').innerHTML = PAY.map(([u, w]) => `<tr><td>${u === 0 ? 'Nothing' : u + ' coin units'}</td><td>${(u / 25).toFixed(2)}×</td><td>${(w / PAY_TOTAL * 100).toFixed(3)}%</td></tr>`).join('');
 }
 $('statsBtn').onclick = e => { e.stopPropagation(); renderPanel(); $('panel').classList.toggle('open'); };
@@ -943,7 +1032,7 @@ function loadPouch() {
   loaded = makeAnimal(freeLaunch ? SNOW() : ANIMALS[sel]); loaded.rotation.y = Math.PI; loaded.userData.pop = 0; scene.add(loaded);
 }
 canvas.addEventListener('pointerdown', e => {
-  if ($('panel').classList.contains('open')) return;
+  if ($('panel').classList.contains('open') || rollup.on) return;
   if (bonus.active) { audio(); bonusPointerDown(e); return; }
   audio(); if (!loaded || !world || cam.mode !== 'home' || caveEv || caveQueue.length) return;
   pulling = true; pullStart = { x: e.clientX, y: e.clientY }; pullCur = { ...pullStart }; pullT0 = performance.now(); canvas.setPointerCapture(e.pointerId); sfx.stretch();
@@ -966,13 +1055,19 @@ function launch() {
   const free = freeLaunch, a = free ? SNOW() : ANIMALS[sel];
   if (!free && credits < a.bet) { banner('<span class="t">Low credit</span><small>Pick a smaller animal</small>', 1.6); pouchPos.copy(POUCH_REST); return; }
   if (free) { freeLaunch = null; document.body.classList.remove('free'); } else { credits -= a.bet; stats.bet += a.bet; stats.rounds++; } updateMeters();
-  let units = drawUnits(); if ((DEV || cheatsOn) && forceUnits !== null) { units = forceUnits; forceUnits = null; }
-  const round = { a, bet: a.bet, units, W: units * a.bet / 25, paidUnits: 0, objs: [], t: 0, settled: false, target: aimPt.clone(), free: !!free };
+  let units = drawUnits(), W; if ((DEV || cheatsOn) && forceUnits !== null) { units = forceUnits; forceUnits = null; W = units * a.bet / 25; } else W = jitterWin(units, a.bet);
+  units = Math.floor(W * 25 / a.bet); // whole coin units the mountain knocks loose; the last few credits are topped up at the end
+  const round = { a, bet: a.bet, units, W, paidUnits: 0, objs: [], t: 0, settled: false, target: aimPt.clone(), free: !!free };
   if (!free) { round.bonus = forceBonus || rngBelow(BONUS_ODDS) === 0; forceBonus = false; } // Bonus: placeholder odds until the bonus game pays
   if (!free) { round.crack = forceCrack || rngBelow(50) < 3; forceCrack = false; } // Snowbeast Cave: 3-in-50 per paid launch, free launches don't crack
   rounds.push(round);
   const m = loaded; loaded = null;
   const fl = { m, round, from: pouchPos.clone(), to: aimPt.clone(), t: 0, T: (0.85 + aimPt.distanceTo(pouchPos) * 0.012) / 0.75, apex: 4.0 + aimPt.y * 0.3, spin: (Math.random() - 0.5) * 8 };
+  { // the wind pushes the landing spot downwind (pulled back if that would miss the mountain)
+    const D = wind.vec.clone().multiplyScalar(0.08 * fl.T * (WIND_K[a.id] || 1));
+    for (const sc of [1, 0.8, 0.6, 0.4, 0.2, 0]) { const x = aimPt.x + D.x * sc, z = aimPt.z + D.z * sc, y = groundAt(x, z);
+      if (sc === 0 || (y > 0.7 && z > -1)) { fl.to.set(x, sc === 0 ? aimPt.y : y, z); fl.drift = D.multiplyScalar(sc); break; } }
+    round.target.copy(fl.to); }
   flying.push(fl); camChase(fl);
   pouchPos.copy(POUCH_REST); reloadT = 0.55; sfx.launch();
   winTarget = 0; winShown = 0; $('win').textContent = '0';
@@ -982,6 +1077,9 @@ function impact(fl) {
   const { round, to } = fl, a = round.a;
   burst(to.x, to.y + 0.2, to.z, 26, 0xc9a27a, 4, 2.2); burst(to.x, to.y + 0.3, to.z, 10, 0xffffff, 3, 2.5);
   shake = Math.min(0.35, 0.12 + a.bet / 1500); sfx.thud(a.bet >= 200);
+  if (a.id === 'snowbeast') { // the Snowbeast lands like a boulder
+    shake = 0.8; burst(to.x, to.y + 0.2, to.z, 50, 0xffffff, 5, 2.6); burst(to.x, to.y + 0.2, to.z, 30, 0xc9a27a, 4.5, 2);
+    tone(42, 0.9, 'sine', 0.7, 0, 0.5); noise(0.7, 0.9, 600, 60); floatText(to.clone().add(new THREE.Vector3(0, 1.6, 0)), 'STOMP!', '#e8f6ff', 30); }
   if (a.id === 'mole') { round.impacted = true; round.t = 0; moleBurrow(fl); return; }
   if (a.id === 'roo' && fl.m.userData.clip) { round.impacted = true; round.t = 0; rooHops(fl); return; }
   if (a.id === 'squirrel' && fl.m.userData.clip) { round.impacted = true; round.t = 0; rooHops(fl, SQ_HOP); return; }
@@ -990,6 +1088,7 @@ function impact(fl) {
   const dir = new THREE.Vector3(to.x, 0, to.z).normalize();
   const body = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(to.x + dir.x * 0.4, to.y + 0.5, to.z + dir.z * 0.4).setLinvel(dir.x * 3 + (Math.random() - .5) * 2, 3.5, dir.z * 3 + 1).setAngvel({ x: Math.random() * 8, y: Math.random() * 6, z: Math.random() * 8 }).setCcdEnabled(true));
   world.createCollider(RAPIER.ColliderDesc.ball(0.32 * a.s).setRestitution(0.55).setFriction(0.5).setDensity(0.6).setCollisionGroups(G_ANIMAL), body);
+  if (a.id === 'snowbeast') body.setLinvel({ x: dir.x * 1.1, y: 1.4, z: dir.z * 1.1 + 0.3 }, true), body.setAngvel({ x: 1.5, y: 0.5, z: 1 }, true); // heavy: barely bounces
   tumblers.push({ m: fl.m, body, t: 0, r: 0.32 * a.s });
   // knock off exactly the RNG amount
   round.impacted = true; round.t = 0;
@@ -1040,11 +1139,23 @@ function popChunks(from, to) {
 }
 function getSnowTpl() {
   if (snowTpl) return snowTpl;
-  snowTpl = SkeletonUtils.clone(ANIMALS.find(a => a.id === 'bear').tpl);
-  snowTpl.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.color = new THREE.Color(1.35, 1.45, 1.7); if ('emissive' in o.material) { o.material.emissive = new THREE.Color(0x203050); } } });
-  return snowTpl;
+  const t = SkeletonUtils.clone(ANIMALS.find(a => a.id === 'bear').tpl); // fallback until the model loads
+  t.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.color = new THREE.Color(1.35, 1.45, 1.7); } });
+  return t;
 }
-const SNOW = () => ({ id: 'snowbeast', name: 'Snowbeast', bet: freeLaunch ? freeLaunch.bet : 0, s: 1.1, tpl: getSnowTpl() });
+async function loadSnowbeast() {
+  const m = await loadGLBJson('snowbeast.json'), clip = (m.userData.clips || [])[0];
+  m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.material.metalness = 0; o.material.roughness = 0.8; } });
+  const box = new THREE.Box3().setFromObject(m), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3()), k = 1.45 / size.y;
+  m.scale.setScalar(k); m.position.set(-c.x * k, -box.min.y * k, -c.z * k);
+  const g = new THREE.Group(); g.add(m); g.userData.clip = clip; snowTpl = g;
+}
+function poseClip(obj, t) { // drive an instance's own copy of its clip (arms-down first frame, or the cheer)
+  const clip = obj.userData.clip; if (!clip) return;
+  if (!obj.userData.mixer) { obj.userData.mixer = new THREE.AnimationMixer(obj); obj.userData.act = obj.userData.mixer.clipAction(clip); obj.userData.act.play(); }
+  obj.userData.act.time = t % clip.duration; obj.userData.mixer.update(0);
+}
+const SNOW = () => ({ id: 'snowbeast', name: 'Snowbeast', bet: freeLaunch ? freeLaunch.bet : 0, s: 1.3, tpl: getSnowTpl() });
 function startCaveEvent(round) {
   const id = round.a.id, idx = ANIMALS.findIndex(a => a.id === id);
   if (sel !== idx) selectAnimal(idx, true);
@@ -1065,12 +1176,15 @@ function stepCave(dt) {
   if (E.n < 3) { if (E.t > 1.3) caveEv = null; return; }
   // reveal: the Snowbeast steps out, waves, and hands over a free launch
   if (!E.beast && E.t > 0.5) {
-    E.beast = makeAnimal({ id: 'snowbeast', s: 1.1, tpl: getSnowTpl() }); cave.add(E.beast); E.beast.position.set(0, 0.2, -0.4); E.beast.scale.setScalar(0.3);
+    E.beast = makeAnimal({ id: 'snowbeast', s: 1.3, tpl: getSnowTpl() }); cave.add(E.beast); E.beast.position.set(0, 0.2, -0.4); E.beast.scale.setScalar(0.3);
     tone(110, 0.7, 'sawtooth', 0.18, 0, 0.55); tone(82, 0.8, 'square', 0.1, 0.05, 0.5);
   }
   if (E.beast) {
     const k = Math.min(1, (E.t - 0.5) / 0.6), b = E.beast;
-    if (E.t < 3.6) { b.position.set(0, 0.2 + Math.abs(Math.sin(E.t * 7)) * 0.25 * k, -0.4 + 0.9 * k); b.scale.setScalar((0.3 + 0.7 * k) * 1.1 * 0.9); b.rotation.set(0, 0, Math.sin(E.t * 9) * 0.3 * k); }
+    if (E.t < 3.6) { if (b.userData.mixer) { // real model: stomp out, then cheer with both arms up, shaking
+        b.position.set(0, 0.2 + (E.t < 1.1 ? Math.abs(Math.sin(E.t * 9)) * 0.08 : 0), -0.4 + 0.9 * k); b.scale.setScalar((0.3 + 0.7 * k) * 1.3 * 0.9); b.rotation.set(0, 0, 0);
+        poseClip(b, E.t < 1.0 ? 0.02 : 0.02 + (E.t - 1.0) * 1.15); if (E.t > 1.0 && !E.roar) { E.roar = 1; tone(95, 0.9, 'sawtooth', 0.16, 0, 0.6); noise(0.8, 0.3, 500, 120); } }
+      else { b.position.set(0, 0.2 + Math.abs(Math.sin(E.t * 7)) * 0.25 * k, -0.4 + 0.9 * k); b.scale.setScalar((0.3 + 0.7 * k) * 1.1 * 0.9); b.rotation.set(0, 0, Math.sin(E.t * 9) * 0.3 * k); } }
     if (E.t > 1.1 && !E.told) { E.told = 1; banner('<span class="t">SNOWBEAST!</span><small>FREE LAUNCH</small>', 2.6); sfx.win(10); burst(CAVE.x, CAVE.y + 1, CAVE.z, 30, 0xe8f6ff, 3, 3); }
     if (E.t >= 3.6) { const q = Math.min(1, (E.t - 3.6) / 0.5); b.position.z = 0.5 - 0.9 * q; b.scale.setScalar(Math.max(0.01, (1 - q) * 0.99)); }
     if (E.t >= 4.2) {
@@ -1298,10 +1412,11 @@ function setGoatMad(m) { for (const [mat, base] of goat.userData.mats) mat.color
 function startBonus() {
   const B = bonus; B.pending = false; B.active = true; B.phase = 'fill'; B.t = 0; cam.mode = 'bonus'; reticle.visible = false; reloadT = 0; document.body.classList.add('bonus');
   if (!B.bet) B.bet = ANIMALS[sel].bet;
-  B.units = forceBonusUnits !== null ? forceBonusUnits : drawBonusUnits(); forceBonusUnits = null;
+  if (forceBonusUnits !== null) { B.total = forceBonusUnits * B.bet / 25; forceBonusUnits = null; } else B.total = jitterWin(drawBonusUnits(), B.bet);
+  B.units = Math.floor(B.total * 25 / B.bet);
   const w = [0.7 + Math.random(), 0.7 + Math.random(), 0.9 + Math.random()], sw = w[0] + w[1] + w[2];
   B.shares = [Math.floor(B.units * w[0] / sw), Math.floor(B.units * w[1] / sw)]; B.shares.push(B.units - B.shares[0] - B.shares[1]);
-  B.total = B.units * B.bet / 25; B.paid = 0; B.dyn = 3; B.blastN = 0;
+  B.paid = 0; B.dyn = 3; B.blastN = 0;
   B.cart = carts.slice().sort((a, b) => b.g.position.z - a.g.position.z)[0];
   B.cartStart = cartTotal; winTarget = 0; winShown = 0; $('win').textContent = '0';
 }
@@ -1323,7 +1438,7 @@ function bonusRelease(e) {
   pouchPos.copy(POUCH_REST); B.dyn--; bonusUIText(); B.phase = 'fly'; B.t = 0; reticle.visible = false; sfx.launch();
 }
 function explode(P) {
-  const B = bonus, sh = B.shares[B.blastN], cr = sh * B.bet / 25, N = Math.max(14, Math.min(170, Math.round(Math.sqrt(sh) * 3.2)));
+  const B = bonus, sh = B.shares[B.blastN], cr = B.blastN === 2 ? B.total - B.paid : sh * B.bet / 25, N = Math.max(14, Math.min(170, Math.round(Math.sqrt(sh) * 3.2)));
   const NP = Math.max(N, Math.round(N * (BV.avg || 1))); B.blast = { units: sh, credits: cr, N: NP, flung: 0, per: cr / NP, base: B.paid, credited: 0 };
   burst(P.x, P.y + 0.3, P.z, 50, 0xff8a1a, 5, 3.5); burst(P.x, P.y + 0.4, P.z, 35, 0xffe14a, 4, 4); burst(P.x, P.y + 0.6, P.z, 25, 0x6f6f6f, 2, 2.5);
   blastLight.position.set(P.x, P.y + 1, P.z); blastLight.intensity = 60; shake = 0.75;
@@ -1332,12 +1447,13 @@ function explode(P) {
   for (const i of nearestCoins(P, Math.round(N * 0.3), 1.6)) { if (B.blast.flung >= B.blast.N * 0.3) break; flingCoin(i, P); } // the blast itself knocks some loose
   // the goat goes berserk: he leaps around the back slope for 3-5 s (5-7 s on the last blast), then stops where he is
   B.madDur = B.blastN < 2 ? 3 + Math.random() * 2 : 5 + Math.random() * 2; B.from = goat.position.clone(); B.to = null; B.hopT = 0;
+  B.away = Math.hypot(P.x - goat.position.x, P.z - goat.position.z) > 0.7 ? new THREE.Vector2(goat.position.x - P.x, goat.position.z - P.z).normalize() : null; // dead-on hit: he bolts any direction
   tone(500, 0.3, 'sawtooth', 0.14, 0.15, 0.6); tone(620, 0.4, 'sawtooth', 0.12, 0.35, 0.5); // angry bleats
   B.phase = 'mad'; B.t = 0;
 }
 function stepBonus(dt) {
   stepCoinFly(dt); blastLight.intensity *= Math.exp(-dt * 6);
-  if (!bonus.active) { if (bonus.pending && cam.mode === 'home' && !rounds.length && !caveEv && !caveQueue.length && !flying.length) startBonus(); return; }
+  if (!bonus.active) { if (bonus.pending && !rollup.on && cam.mode === 'home' && !rounds.length && !caveEv && !caveQueue.length && !flying.length) startBonus(); return; }
   const B = bonus; B.t += dt; const c = B.cart;
   if (B.phase === 'fill') { // coins rain into the cart while the train slows to a stop
     trainSpeed = Math.max(0, 1 - B.t / 1.1); const k = Math.min(1, B.t / 1.5);
@@ -1368,7 +1484,10 @@ function stepBonus(dt) {
   } else if (B.phase === 'mad') { // leaping from spot to spot, coins flying off wherever he lands
     const b = B.blast, home = goat.userData.home;
     if (!B.to) { const pts = backCoins.userData.pts; let q, tries = 0;
-      do { q = pts[Math.floor(Math.random() * pts.length)]; tries++; } while (tries < 60 && (q.y > 8.6 || Math.abs(q.x) > 5.2 || Math.hypot(q.x - B.from.x, q.z - B.from.z) < 1.2 || Math.hypot(q.x - B.from.x, q.z - B.from.z) > 3.2));
+      const A = B.away; B.away = null; // only the first leap after the blast is steered away from it
+      do { q = pts[Math.floor(Math.random() * pts.length)]; tries++; const dx = q.x - B.from.x, dz = q.z - B.from.z, d = Math.hypot(dx, dz);
+        if (A && tries < 400 && (dx * A.x + dz * A.y) < 0.8 * d) continue; // must head within ~37 degrees of straight away
+        if (!(q.y > 8.6 || Math.abs(q.x) > 5.2 || d < 1.2 || d > (A ? 3.6 : 3.2))) break; } while (tries < (A ? 460 : 60));
       B.to = new THREE.Vector3(q.x, q.y, q.z); B.hopT = 0; B.hopDur = 0.32 + Math.hypot(q.x - B.from.x, q.z - B.from.z) * 0.12; }
     B.hopT += dt; const k = Math.min(1, B.hopT / B.hopDur), x = B.from.x + (B.to.x - B.from.x) * k, z = B.from.z + (B.to.z - B.from.z) * k;
     const gy = heightAt(B.from.x, B.from.z) + (heightAt(B.to.x, B.to.z) - heightAt(B.from.x, B.from.z)) * k;
@@ -1390,10 +1509,10 @@ function stepBonus(dt) {
     if (B.t > 1.1) { if (B.dyn > 0) { B.phase = 'aim'; B.t = 0; loadDynamite(); reticle.visible = true; banner(`<span class="t">DYNAMITE ${4 - B.dyn} of 3</span>`, 1.2); }
       else { B.phase = 'total'; B.t = 0; $('bonusUI').classList.remove('show');
         credits += B.total; stats.won += B.total; stats.best = Math.max(stats.best, B.total); stats.bonuses = (stats.bonuses || 0) + 1; updateMeters(); winTarget = B.total;
-        banner(`<span class="t">BONUS WIN</span><small>${fmt(B.total)}</small>`, 3.2); sfx.win(100); shake = 0.3;
+        if (!celebrate(B.total, B.bet, 'BONUS ')) banner(`<span class="t">BONUS WIN</span><small>${fmt(B.total)}</small>`, 3.2); sfx.win(100); shake = 0.3;
         if (DEV) window.cpLog.push({ bonus: true, bet: B.bet, units: B.units, W: B.total, shares: B.shares }); } }
   } else if (B.phase === 'total') {
-    if (B.t > 3.4) { B.phase = 'back'; B.t = 0; B.swapped = false; }
+    if (B.t > 3.4 && !rollup.on) { B.phase = 'back'; B.t = 0; B.swapped = false; }
   } else if (B.phase === 'back') {
     const k = Math.min(1, B.t / 2.6); setGloom(1 - ease(k));
     if (k > 0.5 && !B.swapped) { B.swapped = true; useSling('front'); goat.visible = false; }
@@ -1640,11 +1759,9 @@ function updateCamera(dt) {
 function settle(round) {
   round.settled = true;
   if (round.bonusUnits) { winTarget += round.bonusUnits * round.bet / 25; floatText(new THREE.Vector3(0, 6, 4), 'BONUS +' + fmt(round.bonusUnits * round.bet / 25), '#ffffff', 26); }
+  winTarget = Math.max(winTarget, round.W); // top up any fraction of a coin
   credits += round.W; stats.won += round.W; stats.best = Math.max(stats.best, round.W); updateMeters();
-  const x = round.units / 25;
-  if (x >= 10 && x < 50) banner(`<span class="t">BIG WIN</span><small>${fmt(round.W)}</small>`, 2.4);
-  else if (x >= 50) banner(`<span class="t">MEGA WIN</span><small>${fmt(round.W)}</small>`, 3);
-  if (x >= 2) sfx.win(x);
+  celebrate(round.W, round.bet);
   if (round.bonus) { bonus.pending = true; bonus.bet = round.bet; }
   if (DEV) window.cpLog.push({ bet: round.bet, units: round.units, W: round.W, physicalUnits: round.paidUnits, bonusUnits: round.bonusUnits || 0, cartUnits: round.cartUnits || 0 });
 }
@@ -1673,18 +1790,18 @@ function frame(now) {
   $('hint').textContent = freeLaunch ? 'FREE LAUNCH! Pull back to fire the Snowbeast' : 'Pull back to aim · release to launch'; $('hint').style.opacity = (stats.rounds < 2 || freeLaunch) && loaded && cam.mode === 'home' ? 1 : 0; }
 
   // autoplay
-  if (auto && loaded && !pulling && world && cam.mode === 'home' && !caveEv && !caveQueue.length) { autoT += dt; if (autoT > 0.45) { autoT = 0; const hit = aimFromPull((Math.random() - .5) * 0.8, Math.random() * 0.36); if (hit) { aimPt.copy(hit); if (ANIMALS[sel].bet > credits) { auto = false; $('autoBtn').classList.remove('on'); } else launch(); } } }
+  if (auto && !rollup.on && loaded && !pulling && world && cam.mode === 'home' && !caveEv && !caveQueue.length) { autoT += dt; if (autoT > 0.45) { autoT = 0; const hit = aimFromPull((Math.random() - .5) * 0.8, Math.random() * 0.36); if (hit) { aimPt.copy(hit); if (ANIMALS[sel].bet > credits) { auto = false; $('autoBtn').classList.remove('on'); } else launch(); } } }
 
   // flying animals
   for (let i = flying.length - 1; i >= 0; i--) {
     const f = flying[i];
     if (!f.end) { const r = 0.42 * f.round.a.s, n = surfNormal(f.to.x, f.to.z); f.end = f.to.clone().addScaledVector(inCave(f.to.x, f.to.y, f.to.z, 0.3) ? new THREE.Vector3(Math.sin(CAVE.p), 0.6, Math.cos(CAVE.p)).normalize() : n, r); f.rad = r; }
     f.t += dt / f.T; const t = Math.min(1, f.t);
-    f.m.position.lerpVectors(f.from, f.end, t); f.m.position.y += 4 * f.apex * t * (1 - t);
+    flyAt(f, t, f.m.position);
     if (t > 0.25 && t < 0.97) { const P = f.m.position; // clipped a ledge or the cave on the way down: land right there
       if (solidAt(P.x, P.y - f.rad * 0.6, P.z)) { let a = Math.max(0, t - dt / f.T), b = t; const Q = new THREE.Vector3();
-        for (let s = 0; s < 8; s++) { const m = (a + b) / 2; Q.lerpVectors(f.from, f.end, m); Q.y += 4 * f.apex * m * (1 - m); if (solidAt(Q.x, Q.y - f.rad * 0.6, Q.z)) b = m; else a = m; }
-        Q.lerpVectors(f.from, f.end, a); Q.y += 4 * f.apex * a * (1 - a); P.copy(Q);
+        for (let s = 0; s < 8; s++) { const m = (a + b) / 2; flyAt(f, m, Q); if (solidAt(Q.x, Q.y - f.rad * 0.6, Q.z)) b = m; else a = m; }
+        flyAt(f, a, Q); P.copy(Q);
         f.to.set(Q.x, Math.max(groundAt(Q.x, Q.z), Q.y - f.rad), Q.z); f.round.target.copy(f.to); f.t = 1; } }
     f.m.rotation.x = -t * 6; f.m.rotation.z = f.spin * t; f.m.scale.setScalar(f.round.a.s * 0.9);
     if (f.round.a.id === 'bunny' && !f.split && t > 0.74 && t < 0.97) { f.split = true; bunnySplit(f); }
@@ -1748,10 +1865,11 @@ function frame(now) {
 
   // win meter roll-up
   if (winShown < winTarget) { winShown = Math.min(winTarget, winShown + Math.max(1, (winTarget - winShown) * dt * 6)); $('win').textContent = fmt(winShown); }
+  stepRollup();
   if (bannerT > 0) { bannerT -= dt; if (bannerT <= 0) $('banner').classList.remove('show'); }
 
   // dressing
-  updateCarts(dt);
+  updateCarts(dt); updateWind(dt);
   waterU.uTime.value = clock;
   for (const c of clouds) { c.position.x += dt * 0.6; if (c.position.x > 75) c.position.x = -75; }
   stepParticles(dt); stepRipples(dt); stepDroplets(dt); stepRollers(dt); stepBurrows(dt); stepCave(dt); stepFall(dt); stepHoppers(dt); stepSplits(dt); stepBonus(dt);
@@ -1766,7 +1884,7 @@ function frame(now) {
 // ======================================================================
 addEventListener('resize', resize); document.getElementById('logo').addEventListener('load', resize);
 resize(); updateMeters();
-const modelsReady = Promise.all([loadModels(), loadSlingshot(), loadBar().catch(e => console.warn('bar failed, keeping box', e)), loadGift().catch(e => console.warn('gift failed, keeping cube', e)), loadGoat().catch(e => console.warn('goat failed, keeping stand-in', e)), loadGem().catch(e => console.warn('gem failed, keeping octahedron', e)), loadChest().catch(e => console.warn('chest failed, keeping box', e)), loadCarts().catch(e => console.warn('carts failed, keeping stand-ins', e)), loadClouds().catch(e => console.warn('clouds failed, keeping stand-ins', e)), loadTrees().catch(e => { console.warn('trees failed, using stand-ins', e); TREE_SPOTS.forEach(t => tree(t[0], t[1], t[2], t[3] / 3.6)); })]).then(() => { buildPicker(portraits()); resize(); updateMeters(); });
+const modelsReady = Promise.all([loadModels(), loadSlingshot(), loadBar().catch(e => console.warn('bar failed, keeping box', e)), loadGift().catch(e => console.warn('gift failed, keeping cube', e)), loadSnowbeast().catch(e => console.warn('snowbeast failed, using stand-in', e)), loadGoat().catch(e => console.warn('goat failed, keeping stand-in', e)), loadGem().catch(e => console.warn('gem failed, keeping octahedron', e)), loadChest().catch(e => console.warn('chest failed, keeping box', e)), loadCarts().catch(e => console.warn('carts failed, keeping stand-ins', e)), loadClouds().catch(e => console.warn('clouds failed, keeping stand-ins', e)), loadTrees().catch(e => { console.warn('trees failed, using stand-ins', e); TREE_SPOTS.forEach(t => tree(t[0], t[1], t[2], t[3] / 3.6)); })]).then(() => { buildPicker(portraits()); resize(); updateMeters(); });
 requestAnimationFrame(frame);
 Promise.all([initPhysics(), modelsReady]).then(() => {
   loadPouch(); $('loadTxt').textContent = 'Ready!';
@@ -1774,7 +1892,7 @@ Promise.all([initPhysics(), modelsReady]).then(() => {
   const hit = aimFromPull(0, 0.2); if (hit) aimPt.copy(hit);
 }).catch(e => { $('loadTxt').textContent = 'Physics failed to load: ' + e; });
 $('start').addEventListener('pointerdown', e => { e.stopPropagation(); audio(); $('start').style.display = 'none'; });
-if (DEV) { window.cpLog = []; window.cpDev = { force: u => { forceUnits = u; }, launchAt: (dx, dy) => { const h = aimFromPull(dx, dy); if (h) aimPt.copy(h); if (loaded) { launch(); return true; } return false; }, select: selectAnimal, bonusNext: () => { forceBonus = true; }, bonusNow: () => { bonus.pending = true; }, bonusState: () => ({ madDur: bonus.madDur, phase: bonus.phase, t: bonus.t, active: bonus.active, pending: bonus.pending, dyn: bonus.dyn, units: bonus.units, total: bonus.total, paid: bonus.paid, win: winTarget }), fireAt: (x, y, z) => { if (bonus.phase !== 'aim') return false; aimPt.set(x, y, z); pullStart = { x: 0, y: 0 }; pullCur = { x: 0, y: 500 }; bonusRelease({ clientX: 0, clientY: 0 }); return true; }, goatPos: () => goat.position.toArray(), bonusBack: () => $('bonusBack').click(), launchTo: (x, y, z) => { aimPt.set(x, y, z); if (loaded) { launch(); return true; } return false; }, probe: () => { const out = []; for (const f of flying) out.push(['fly', f.t]); for (const t of tumblers) { const p = t.m.position; out.push(['tumble', +p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), solidAt(p.x, p.y - 0.15, p.z)]); } return out; }, caveInfo: () => ({ c: [CAVE.x, CAVE.y, CAVE.z], top: groundAt(CAVE.x, CAVE.z), n: caveSpheres.length }), crack: () => { forceCrack = true; }, cave: () => ({ caveHits, free: freeLaunch, ev: !!caveEv, t: caveEv ? caveEv.t : -1, q: caveQueue.length }), reveal: () => { caveHits[ANIMALS[sel].id] = 2; caveQueue.push({ a: ANIMALS[sel], bet: ANIMALS[sel].bet }); }, dropIn: (x, z) => { const a = ANIMALS[sel], m = makeAnimal(a); scene.add(m); const body = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(x, 2.5, z).setLinvel(0.6, 0, 0).setAngvel({ x: 3, y: 2, z: 1 })); world.createCollider(RAPIER.ColliderDesc.ball(0.32 * a.s).setCollisionGroups(G_ANIMAL), body); tumblers.push({ m, body, t: 0, r: 0.32 * a.s }); }, state: () => ({ splits: splits.length, caveSph: caveSpheres.length, hop: hoppers.length ? hoppers[0].hop + hoppers[0].t / hoppers[0].T : -1, chests: spots.filter(q => q.type === 'chest').map(q => [q.x, q.y, q.z]), burrow: burrows.length ? burrows[0].t : -1, cam: cam.mode, fly: flying.length, roll: rollers.length, r0: rounds[0] && { imp: rounds[0].impacted, objs: rounds[0].objs.length, done: rounds[0].objs.filter(o => o.done).length, t: rounds[0].t }, sinking: tumblers.filter(t => t.sink).length, ripples: ripples.length, spotsN: spots.length, credits, stats, spots: spots.length, rest: spots.filter(s => s.state === 'rest').length, rounds: rounds.length }) }; }
+if (DEV) { window.cpLog = []; window.cpDev = { force: u => { forceUnits = u; }, setCarts: a => carts.forEach((c, i) => c.count = a[i % a.length]), jit: (u, b, n) => Array.from({ length: n }, () => jitterWin(u, b)), launchAt: (dx, dy) => { const h = aimFromPull(dx, dy); if (h) aimPt.copy(h); if (loaded) { launch(); return true; } return false; }, select: selectAnimal, bonusNext: () => { forceBonus = true; }, bonusNow: () => { bonus.pending = true; }, bonusState: () => ({ madDur: bonus.madDur, phase: bonus.phase, t: bonus.t, active: bonus.active, pending: bonus.pending, dyn: bonus.dyn, units: bonus.units, total: bonus.total, paid: bonus.paid, win: winTarget }), fireAt: (x, y, z) => { if (bonus.phase !== 'aim') return false; aimPt.set(x, y, z); pullStart = { x: 0, y: 0 }; pullCur = { x: 0, y: 500 }; bonusRelease({ clientX: 0, clientY: 0 }); return true; }, goatPos: () => goat.position.toArray(), bonusBack: () => $('bonusBack').click(), launchTo: (x, y, z) => { aimPt.set(x, y, z); if (loaded) { launch(); return true; } return false; }, probe: () => { const out = []; for (const f of flying) out.push(['fly', f.t]); for (const t of tumblers) { const p = t.m.position; out.push(['tumble', +p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), solidAt(p.x, p.y - 0.15, p.z)]); } return out; }, caveInfo: () => ({ c: [CAVE.x, CAVE.y, CAVE.z], top: groundAt(CAVE.x, CAVE.z), n: caveSpheres.length }), crack: () => { forceCrack = true; }, cave: () => ({ caveHits, free: freeLaunch, ev: !!caveEv, t: caveEv ? caveEv.t : -1, q: caveQueue.length }), reveal: () => { caveHits[ANIMALS[sel].id] = 2; caveQueue.push({ a: ANIMALS[sel], bet: ANIMALS[sel].bet }); }, dropIn: (x, z) => { const a = ANIMALS[sel], m = makeAnimal(a); scene.add(m); const body = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(x, 2.5, z).setLinvel(0.6, 0, 0).setAngvel({ x: 3, y: 2, z: 1 })); world.createCollider(RAPIER.ColliderDesc.ball(0.32 * a.s).setCollisionGroups(G_ANIMAL), body); tumblers.push({ m, body, t: 0, r: 0.32 * a.s }); }, proj: (x, z) => screenOf(new THREE.Vector3(x, islandH(x, z) + 1.3, z)).toArray().slice(0, 2).map(v => +v.toFixed(2)), celebrate: (W, b) => celebrate(W, b), rollup: () => ({ on: rollup.on, done: rollup.done, txt: $('ruAmt').textContent, title: $('ruTitle').textContent }), dbg: () => ({ sock: sock.g.position.toArray(), inScene: sock.g.parent === scene, scr: screenOf(sock.g.position.clone().setY(sock.g.position.y + 2)).toArray(), cam: camera.position.toArray(), vec: wind.vec.toArray(), g: [groundAt(1.5, 3.5), groundAt(2.1, 3.5)], c: inCave(2.1, groundAt(2.1, 3.5), 3.5, 0.2) }), wind: (v, ang) => { wind.v = wind.tV = v; wind.ang = wind.tAng = ang; wind.next = clock + 999; }, lastFly: () => flying[0] && { to: flying[0].to.toArray(), drift: flying[0].drift && flying[0].drift.toArray() }, state: () => ({ carts: carts.map(c => +c.count.toFixed(1)), splits: splits.length, caveSph: caveSpheres.length, hop: hoppers.length ? hoppers[0].hop + hoppers[0].t / hoppers[0].T : -1, chests: spots.filter(q => q.type === 'chest').map(q => [q.x, q.y, q.z]), burrow: burrows.length ? burrows[0].t : -1, cam: cam.mode, fly: flying.length, roll: rollers.length, r0: rounds[0] && { imp: rounds[0].impacted, objs: rounds[0].objs.length, done: rounds[0].objs.filter(o => o.done).length, t: rounds[0].t }, sinking: tumblers.filter(t => t.sink).length, ripples: ripples.length, spotsN: spots.length, credits, stats, spots: spots.length, rest: spots.filter(s => s.state === 'rest').length, rounds: rounds.length }) }; }
 }
 </script>
 </body>
