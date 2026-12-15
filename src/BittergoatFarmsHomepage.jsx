@@ -73,6 +73,7 @@ export default function BittergoatFarmsHomepage() {
     { title: "Crab Hunt", category: "Arcade" },
     { title: "Cocaine Bear", category: "Arcade" },
     { title: "Mostly Peaceful", category: "Arcade" },
+    { title: "Mostly Peaceful 2", category: "Arcade" },
     { title: "Golden Farms", category: "Casino" },
     { title: "Ore Wars", category: "Casino" },
     { title: "Rocket", category: "Casino" },
@@ -91,6 +92,8 @@ export default function BittergoatFarmsHomepage() {
         return "/games/crab-hunt/index.html";
       case "Cocaine Bear":
         return "/games/cocaine-bear/index.html";
+      case "Mostly Peaceful 2":
+        return "/mostly-peaceful-2/";
       case "Mostly Peaceful":
         return "/games/mostly-peaceful/index.html";
       case "Golden Farms":
