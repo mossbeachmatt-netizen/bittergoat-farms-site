@@ -69,6 +69,7 @@ export default function BittergoatFarmsHomepage() {
   ];
 
   const allGames = [
+    { title: "Zoo Racers", category: "Arcade" },
     { title: "Boarding Pass", category: "Arcade" },
     { title: "Crab Hunt", category: "Arcade" },
     { title: "Cocaine Bear", category: "Arcade" },
@@ -110,6 +111,8 @@ export default function BittergoatFarmsHomepage() {
         return "/games/rocket/index.html";
       case "Dragon Palace":
         return "/games/dragon-palace/index.html";
+      case "Zoo Racers":
+        return "/games/zoo-racers/index.html";
       case "Horse Racing":
         return "/games/horse-racing/index.html";
       case "Fame Fighters":
