@@ -71,6 +71,7 @@ export default function BittergoatFarmsHomepage() {
   const allGames = [
     { title: "Zoo Racers", category: "Arcade" },
     { title: "Boarding Pass", category: "Arcade" },
+    { title: "Crab Hunt 3", category: "Arcade" },
     { title: "Crab Hunt", category: "Arcade" },
     { title: "Cocaine Bear", category: "Arcade" },
     { title: "Mostly Peaceful", category: "Arcade" },
@@ -91,6 +92,8 @@ export default function BittergoatFarmsHomepage() {
     switch (title) {
       case "Boarding Pass":
         return "/games/boarding-pass/index.html";
+      case "Crab Hunt 3":
+        return "/games/crab-hunt-3/index.html";
       case "Crab Hunt":
         return "/games/crab-hunt/index.html";
       case "Cocaine Bear":
@@ -230,7 +233,7 @@ export default function BittergoatFarmsHomepage() {
         </section>
       </main>
 
-      <footer className="bgf-footer">© Bittergoat Farms</footer>
+      <footer className="bgf-footer">┬⌐ Bittergoat Farms</footer>
     </div>
   );
 }
